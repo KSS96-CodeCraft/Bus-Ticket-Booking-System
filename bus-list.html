@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bus List</title>
+</head>
+<body>
+    <h1>Bus List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Bus No</th>
+                <th>Bus Name</th>
+                <th>Company</th>
+                <th>Max Seats</th>
+                <th>Bus Type</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="bus : ${buses}">
+                <td th:text="${bus.busNo}"></td>
+                <td th:text="${bus.busName}"></td>
+                <td th:text="${bus.busCompany}"></td>
+                <td th:text="${bus.maxSeats}"></td>
+                <td th:text="${bus.busType.busName}"></td>
+                <td>
+                    <!-- Link to edit bus type -->
+                    <a th:href="@{/bus/edit/{id}(id=${bus.id})}">Edit</a>
+                    <!-- Link to delete bus type (you might want to add confirmation before deleting) -->
+                    <a th:href="@{/bus/delete/{id}(id=${bus.id})}" 
+                       onclick="return confirm('Are you sure you want to delete this bus type?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/bus/addBus">Add New Bus</a>
+</body>
+</html>

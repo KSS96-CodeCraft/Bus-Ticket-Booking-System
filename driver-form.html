@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Driver Form</title>
+</head>
+<body>
+    <h1>Add/Edit Driver</h1>
+
+    <!-- Form to add or edit a driver -->
+    <form th:action="${driver.id != null ? '/driver/updateDriver' : '/driver/saveDriver'}" 
+          th:object="${driver}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <label for="driverName">Name:</label>
+        <input type="text" id="driverName" th:field="*{driverName}" placeholder="Enter driver name" required /><br/>
+
+        <label for="driverPhone">Phone:</label>
+        <input type="text" id="driverPhone" th:field="*{driverPhone}" placeholder="Enter driver phone" required /><br/>
+
+        <label for="driverEmail">Email:</label>
+        <input type="email" id="driverEmail" th:field="*{driverEmail}" placeholder="Enter driver email" required /><br/>
+
+        <label for="driverRole">Role:</label>
+        <select id="driverRole" th:field="*{driverRole}">
+            <option th:each="role : ${roles}" 
+                    th:value="${role}" 
+                    th:text="${role.displayRole}" 
+                    th:selected="${driver.driverRole == role.displayRole}"></option>
+        </select><br/>
+
+        <label for="status">Status:</label>
+        <input type="checkbox" id="status" th:field="*{status}" /><br/>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="/driver">Back to List</a>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Add/Edit Bus Type</title>
+</head>
+
+<body>
+	 <h1>Add/Edit Bus Type</h1>
+	<!--<h1 th:text="${busType.id == null ? 'Add Bus Type' : 'Edit Bus Type'}"></h1>-->
+	<form th:action="${busType.id != null ? '/busType/updateBusType' : '/busType/saveBusType'}" th:object="${busType}" method="post">
+
+		<input type="hidden" id="typeId" th:field="*{id}" />
+
+		<label for="busName">Bus Name</label>
+		<input type="text" id="busName" th:field="*{busName}" placeholder="Enter Bus Type" required />
+
+		<input type="submit" value="Save" />
+
+		<a href="/busType">Cancel</a>
+	</form>
+</body>
+
+</html>

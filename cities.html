@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>City List</title>
+</head>
+<body>
+    <h1>City List</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>City Name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="city : ${cities}">
+                <td th:text="${city.cityName}"></td>
+                <td>
+                    <!-- Link to edit bus type -->
+                    <a th:href="@{/city/edit/{id}(id=${city.id})}">Edit</a>
+                    <!-- Link to delete city type (you might want to add confirmation before deleting) -->
+                    <a th:href="@{/city/delete/{id}(id=${city.id})}" 
+                       onclick="return confirm('Are you sure you want to delete this city type?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <a href="/city/addCity">Add New City</a>
+    <a href="/bus/busHome">Back to Home</a>
+</body>
+</html>

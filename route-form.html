@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<title>Add/Edit Bus Route</title>
+</head>
+
+<body>
+	 <h1>Add/Edit Bus Route</h1>
+	<!--<h1 th:text="${busRoute.routeId == null ? 'Add Bus Route' : 'Edit Bus Route'}"></h1>-->
+	<form th:action="${busRoute.routeId != null ? '/busRoute/updateBusRoute' : '/busType/saveBusRoute'}" th:object="${busRoute}" method="post">
+
+		<input type="hidden" id="routeId" th:field="*{routeId}" />
+		
+		<label for="tripRoute">Bus Route</label>
+		<input type="text" id="tripRoute" th:field="*{tripRoute}" placeholder="Enter Bus Route" required />
+		
+		<label for="depTime">Departure Time</label>
+		<input type="text" id="depTime" th:field="*{depTime}" placeholder="Enter Departure Time" required />
+
+		<label for="estTime">Estimating Time</label>
+		<input type="text" id="estTime" th:field="*{estTime}" placeholder="Enter Estimating Time" required />
+		
+		<label for="unitPrice">Unit Price</label>
+		<input type="text" id="unitPrice" th:field="*{unitPrice}" placeholder="Enter Unit Price" required />
+
+		<label for="depDate">Departure Date</label>
+		<input type="text" id="depDate" th:field="*{depDate}" placeholder="Enter Departure Date" required />
+		
+		 <label for="bus">Bus:</label>
+        <select id="bus" th:field="*{bus.id}">
+            <option th:each="type : ${buses}" th:value="${type.id}" th:text="${type.busName}"></option>
+        </select><br/>
+        
+        <label for="boardings">Boarding Point:</label>
+        <select id="boardings" th:field="*{boardings.boardingI}">
+            <option th:each="bp : ${boardingPoints}" th:value="${bp.boardingI}" th:text="${bp.boarding_point}"></option>
+        </select><br/>
+        
+        <label for="droppings">Dropping Point:</label>
+        <select id="droppings" th:field="*{droppings.droppingId}">
+            <option th:each="dp : ${droppingPoints}" th:value="${dp.droppingId}" th:text="${dp.dropping_point}"></option>
+        </select><br/>
+		
+		<input type="submit" value="Save" />
+
+		<a href="/busType">Cancel</a>
+	</form>
+</body>
+
+</html>

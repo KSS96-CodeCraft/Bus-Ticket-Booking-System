@@ -1,0 +1,21 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>City Form</title>
+</head>
+<body>
+    <h1>Add/Edit City</h1>
+    <form th:action="${cities.id != null ? '/city/updateCity' : '/city/saveCity'}" th:object="${cities}" method="post">
+		
+		<input type="hidden" id="id" th:field="*{id}" />
+		
+		<label for="cityName">City</label>
+		<input type="text" id="cityName" th:field="*{cityName}" placeholder="Enter City" required />
+		
+        <button type="submit">Save</button>
+    </form>
+    <a href="/city">Back to List</a>
+    <a href="/bus">Back to Home</a>
+</body>
+</html>

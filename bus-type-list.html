@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Bus Type List</title>
+</head>
+<body>
+    <h1>Bus Types</h1>
+    
+    <!-- Link to add a new bus type -->
+    <a href="/busType/addBusType">Add New Bus Type</a>
+    
+    <!-- Table to display the list of bus types -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Bus Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Iterate over the list of bus types and display each one -->
+            <tr th:each="busType : ${busTypes}">
+                <td th:text="${busType.id}"></td>
+                <td th:text="${busType.busName}"></td>
+                <td>
+                    <!-- Link to edit bus type -->
+                    <a th:href="@{/busType/edit/{id}(id=${busType.id})}">Edit</a>
+                    <!-- Link to delete bus type (you might want to add confirmation before deleting) -->
+                    <a th:href="@{/busType/delete/{id}(id=${busType.id})}" 
+                       onclick="return confirm('Are you sure you want to delete this bus type?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+</body>
+</html>

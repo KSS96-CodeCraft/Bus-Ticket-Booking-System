@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking List</title>
+</head>
+<body>
+    <h1>Booking List</h1>
+
+    <!-- Link to add a new booking -->
+    <a href="/booking/addBooking">Add New Booking</a><br/><br/>
+
+    <!-- Table to display bookings -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Registration Code</th>
+                <th>Booking Date</th>
+                <th>Number of Seats</th>
+                <th>Seat Number</th>
+                <th>Status</th>
+                <th>Total Amount</th>
+                <th>Route</th>
+                <th>User</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through the list of bookings and display each entry -->
+            <tr th:each="booking : ${bookings}">
+                <td th:text="${booking.id}"></td>
+                <td th:text="${booking.regCode}"></td>
+                <td th:text="${booking.bookingDate}"></td>
+                <td th:text="${booking.noOfSeats}"></td>
+                <td th:text="${booking.seatNo}"></td>
+                <td th:text="${booking.status ? 'Active' : 'Inactive'}"></td>
+                <td th:text="${booking.totalAmount}"></td>
+                <td th:text="${booking.route.tripRoute}"></td>
+                <td th:text="${booking.user.username}"></td>
+                <td>
+                    <!-- Links to edit and delete bookings -->
+                    <a th:href="@{/booking/edit/{id}(id=${booking.id})}">Edit</a>
+                    <a th:href="@{/booking/delete/{id}(id=${booking.id})}" 
+                       onclick="return confirm('Are you sure you want to delete this booking?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

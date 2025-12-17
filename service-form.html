@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Service Form</title>
+</head>
+<body>
+    <h1>Add/Edit Service</h1>
+    <form th:action="${service.serviceId != null ? '/service/updateService' : '/service/saveService'}" th:object="${service}" method="post">
+		
+		<input type="hidden" id="serviceId" th:field="*{serviceId}" />
+		
+		<label for="serviceName">Service Name:</label>
+        <input type="text" id="serviceName" th:field="*{services}" /><br/>
+
+        <label for="bus">Bus:</label>
+        <select id="bus" th:field="*{bus.id}">
+            <option th:each="bus : ${bus}" th:value="${bus.id}" th:text="${bus.busName}"></option>
+        </select><br/>
+
+        <button type="submit">Save</button>
+    </form>
+    <a href="/service">Back to List</a>
+</body>
+</html>

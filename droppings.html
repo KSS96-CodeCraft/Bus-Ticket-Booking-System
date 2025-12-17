@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Droppings List</title>
+</head>
+<body>
+    <h1>Dropping Points List</h1>
+
+    <!-- Link to add a new dropping point -->
+    <a href="/dropping/addDropping">Add New Dropping Point</a><br/><br/>
+
+    <!-- Table to display dropping points -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Dropping Point</th>
+                <th>Bus</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through the list of droppings and display each entry -->
+            <tr th:each="dropping : ${droppings}">
+                <td th:text="${dropping.droppingId}"></td>
+                <td th:text="${dropping.droppingPoint}"></td>
+                <td th:text="${dropping.bus.busName}"></td>
+                <td th:text="${dropping.address.address}"></td>
+                <td>
+                    <!-- Links to edit and delete dropping points -->
+                    <a th:href="@{/dropping/edit/{id}(id=${dropping.droppingId})}">Edit</a>
+                    <a th:href="@{/dropping/delete/{id}(id=${dropping.droppingId})}" 
+                       onclick="return confirm('Are you sure you want to delete this dropping point?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

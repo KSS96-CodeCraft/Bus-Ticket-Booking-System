@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Boardings List</title>
+</head>
+<body>
+    <h1>Boarding Points List</h1>
+
+    <!-- Link to add a new boarding point -->
+    <a href="/boarding/addBoarding">Add New Boarding Point</a><br/><br/>
+
+    <!-- Table to display boarding points -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Boarding Point</th>
+                <th>Bus</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through the list of boardings and display each entry -->
+            <tr th:each="boarding : ${boardings}">
+                <td th:text="${boarding.boardingId}"></td>
+                <td th:text="${boarding.boarding_point}"></td>
+                <td th:text="${boarding.bus.busName}"></td>
+                <td th:text="${boarding.address.address}"></td>
+                <td>
+                    <!-- Links to edit and delete boarding points -->
+                    <a th:href="@{/boarding/edit/{id}(id=${boarding.boardingId})}">Edit</a>
+                    <a th:href="@{/boarding/delete/{id}(id=${boarding.boardingId})}" 
+                       onclick="return confirm('Are you sure you want to delete this boarding point?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Route List</title>
+</head>
+
+<body>
+    <h1>Bus Routes List</h1>
+
+    <!-- Link to add a new route -->
+    <a href="/route/addRoute">Add New Route</a><br/><br/>
+
+    <!-- Table to display routes -->
+    <table border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Bus Route</th>
+                <th>Departure Time</th>
+                <th>Estimating Time</th>
+                <th>Unit Price</th>
+                <th>Departure Date</th>
+                <th>Bus</th>
+                <th>Boarding Point</th>
+                <th>Dropping Point</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Loop through the list of routes and display each entry -->
+            <tr th:each="route : ${routes}">
+                <td th:text="${route.routeId}"></td>
+                <td th:text="${route.tripRoute}"></td>
+                <td th:text="${route.depTime}"></td>
+                <td th:text="${route.estTime}"></td>
+                <td th:text="${route.unitPrice}"></td>
+                <td th:text="${route.depDate}"></td>
+                <td th:text="${route.bus.busName}"></td>
+                <td th:text="${route.boardings.boarding_point}"></td>
+                <td th:text="${route.droppings.dropping_point}"></td>
+                <td>
+                    <!-- Links to edit and delete routes -->
+                    <a th:href="@{/route/edit/{id}(id=${route.routeId})}">Edit</a>
+                    <a th:href="@{/route/delete/{id}(id=${route.routeId})}" 
+                       onclick="return confirm('Are you sure you want to delete this route?');">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

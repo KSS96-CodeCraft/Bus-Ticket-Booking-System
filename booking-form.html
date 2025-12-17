@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Form</title>
+</head>
+<body>
+    <h1>Add/Edit Booking</h1>
+
+    <!-- Form to add or edit a booking -->
+    <form th:action="${booking.id != null ? '/booking/updateBooking' : '/booking/saveBooking'}" 
+          th:object="${booking}" method="post">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <label for="regCode">Registration Code:</label>
+        <input type="text" id="regCode" th:field="*{regCode}" placeholder="Enter registration code" required /><br/>
+
+        <label for="bookingDate">Booking Date:</label>
+        <input type="date" id="bookingDate" th:field="*{bookingDate}" required /><br/>
+
+        <label for="noOfSeats">Number of Seats:</label>
+        <input type="number" id="noOfSeats" th:field="*{noOfSeats}" required /><br/>
+
+        <label for="seatNo">Seat Number:</label>
+        <input type="text" id="seatNo" th:field="*{seatNo}" required /><br/>
+
+        <label for="status">Status:</label>
+        <input type="checkbox" id="status" th:field="*{status}" /><br/>
+
+        <label for="totalAmount">Total Amount:</label>
+        <input type="number" step="0.01" id="totalAmount" th:field="*{totalAmount}" required /><br/>
+
+        <label for="route">Route:</label>
+        <select id="route" th:field="*{route.routeId}">
+            <option th:each="r : ${routes}" th:value="${r.routeId}" th:text="${r.tripRoute}"></option>
+        </select><br/>
+
+        <label for="user">User:</label>
+        <select id="user" th:field="*{user.id}">
+            <option th:each="u : ${users}" th:value="${u.id}" th:text="${u.username}"></option>
+        </select><br/>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <a href="/booking">Back to List</a>
+</body>
+</

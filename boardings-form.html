@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Boardings Form</title>
+</head>
+<body>
+    <h1>Add/Edit Boarding Points</h1>
+    <form th:action="${boardings.boardingId != null ? '/bus/updateBoarding' : '/bus/saveBoarding'}" th:object="${boardings}" method="post">
+		
+		<input type="hidden" id="id" th:field="*{boardingId}" />
+		
+		<label for="boarding_point">Boarding Point:</label>
+        <input type="text" id="boarding_point" th:field="*{boarding_point}" /><br/>
+
+        <label for="bus">Bus:</label>
+        <select id="bus" th:field="*{bus.id}">
+            <option th:each="buss : ${bus}" th:value="${buss.id}" th:text="${buss.busName}"></option>
+        </select><br/>
+        
+        <label for="address">Address:</label>
+        <select id="address" th:field="*{address.addressId}">
+            <option th:each="adrs : ${addresses}" th:value="${adrs.id}" th:text="${adrs.address}"></option>
+        </select><br/>
+        
+        <label for="user">User:</label>
+        <select id="user" th:field="*{user.id}">
+            <option th:each="usr : ${user}" th:value="${usr.id}" th:text="${usr.firstname}"></option>
+        </select><br/>
+
+        <button type="submit">Save</button>
+    </form>
+    <a href="/boardings">Back to List</a>
+</body>
+</html>
